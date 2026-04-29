@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================
+   THEME TOKENS — driven by .light / .dark class on <html>
+   =========================================================== */
+:root,
+.light {
+  --bg:            #ffffff;
+  --bg-glass:      rgba(255,255,255,0.86);
+  --surface:       #f8f8fa;
+  --surface-2:     #f1f1f4;
+  --border:        #e5e5e7;
+  --border-strong: #d4d4d8;
+  --text:          #0f172a;
+  --text-soft:     #334155;
+  --muted:         #94a3b8;
+  --user-bg:       #18181b;
+  --user-text:     #ffffff;
+  --assistant-bg:  #fafafa;
+  --accent:        #4f46e5;
+  --accent-2:      #7c3aed;
+  --accent-soft:   rgba(79,70,229,0.10);
+  --accent-text:   #ffffff;
+  --success:       #16a34a;
+  --warn:          #f59e0b;
+  --shadow:        0 1px 3px rgba(15,23,42,0.05);
+  --shadow-md:     0 4px 16px rgba(15,23,42,0.06);
+}
+
+.dark {
+  --bg:            #0a0a0c;
+  --bg-glass:      rgba(10,10,12,0.86);
+  --surface:       #141418;
+  --surface-2:     #1a1a1f;
+  --border:        #26262b;
+  --border-strong: #3a3a40;
+  --text:          #f1f1f4;
+  --text-soft:     #c4c4cc;
+  --muted:         #707078;
+  --user-bg:       #f1f1f4;
+  --user-text:     #0a0a0c;
+  --assistant-bg:  #141418;
+  --accent:        #818cf8;
+  --accent-2:      #a78bfa;
+  --accent-soft:   rgba(129,140,248,0.14);
+  --accent-text:   #0a0a0c;
+  --success:       #22c55e;
+  --warn:          #fbbf24;
+  --shadow:        0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:     0 4px 16px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+html, body, #root {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+::selection { background: var(--accent-soft); color: var(--text); }
+
+/* =============================================================
+   MARKDOWN — chaptered study-guide rendering
+   ============================================================= */
+.md {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* Chapter header (#) — large, page-break-styled */
+.md > h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--text);
+  margin-top: 2.4rem;
+  margin-bottom: 0.4rem;
+  padding-top: 1.6rem;
+  position: relative;
+}
+.md > h1:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+.md > h1::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 2px;
+}
+.md > h1:first-child::before {
+  display: none;
+}
+
+/* Chapter epigraph — first italic line right after h1 */
+.md > h1 + p > em:only-child,
+.md > p > em:only-child {
+  /* leave these alone; targeted by deeper rule below */
+}
+.md > p:has(> em:only-child) {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-soft);
+  margin-top: 0;
+  margin-bottom: 1.4rem;
+  line-height: 1.5;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-soft);
+}
+
+/* Section header (##) */
+.md h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--accent);
+  margin-top: 1.8rem;
+  margin-bottom: 0.5rem;
+  text-transform: none;
+}
+
+/* Subsection (###) */
+.md h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-2);
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.md p {
+  margin-bottom: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.md ul, .md ol {
+  margin: 0.4rem 0 1rem 0;
+  padding-left: 0;
+  list-style: none;
+}
+.md li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.55rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+.md ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.7rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.85;
+}
+.md ol {
+  counter-reset: item;
+}
+.md ol > li {
+  counter-increment: item;
+}
+.md ol > li::before {
+  content: counter(item) '.';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  width: 1.2rem;
+}
+.md li > strong:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+.md li > strong:first-child + em {
+  /* support em-dash formatting */
+}
+
+.md strong { color: var(--text); font-weight: 600; }
+.md em { color: var(--text-soft); font-style: italic; }
+.md a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+.md code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+/* Key-Insight callout (blockquote) */
+.md blockquote {
+  margin: 1.2rem 0;
+  padding: 0.95rem 1.15rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  position: relative;
+}
+.md blockquote p { color: var(--text); margin-bottom: 0; }
+.md blockquote strong { color: var(--accent); }
+
+/* Tighter spacing between bullets and section heading */
+.md h2 + ul,
+.md h2 + ol,
+.md h3 + ul,
+.md h3 + ol {
+  margin-top: 0.3rem;
+}
+
+/* Focus rings */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle entrance for chapter blocks */
+@keyframes chapterIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.md > h1 { animation: chapterIn 0.4s ease both; }
