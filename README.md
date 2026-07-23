@@ -65,6 +65,4 @@ streamlit run app.py
 
 Found a bug? Have a better refinement strategy? PRs and issues welcome — bring receipts, the Scrutinizer would want it that way.
 
-## 📜 License
 
-Add your license of choice here.
